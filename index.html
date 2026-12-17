@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SakuraBox Radio · Game Soundtracks</title>
+<style>
+:root{
+  --paper:#f7f1e5; --ink:#2b2420; --muted:#7a6d62; --line:#e3d6c2;
+  --sakura:#f2b8c6; --sakura-d:#d9798f;
+  --shogi:#c43b2e; --shogi-2:#d9b77e;
+  --baseball:#1f3a5f; --baseball-2:#b3202a;
+  --smash:#2f8fc9; --smash-2:#f2b632;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Avenir Next","Segoe UI Variable Display","Segoe UI","Hiragino Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);min-height:100vh;padding-bottom:190px;
+  background-image:
+   radial-gradient(circle at 8% 12%,rgba(242,184,198,.45) 0 2px,transparent 3px),
+   radial-gradient(circle at 70% 30%,rgba(242,184,198,.35) 0 2px,transparent 3px),
+   radial-gradient(circle at 35% 80%,rgba(242,184,198,.35) 0 2px,transparent 3px),
+   linear-gradient(180deg,#fbf4ea 0,#f7f1e5 40%,#f3eadb 100%);
+  background-size:180px 180px,240px 240px,210px 210px,100% 100%}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:10px;background:radial-gradient(ellipse at 30% 30%,#fde3ea,var(--sakura) 70%);border-radius:80% 10% 80% 10%;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:44px 28px 0}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--sakura-d);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(44px,7vw,92px);line-height:.9;margin:10px 0 0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sakura-d)}
+.jp{font-family:var(--serif);font-size:15px;color:var(--muted);margin-top:10px}
+.stamp{width:104px;height:104px;border-radius:50%;border:3px solid var(--shogi);color:var(--shogi);display:grid;place-items:center;font-family:var(--serif);font-size:30px;transform:rotate(-12deg);text-align:center;line-height:1}
+.stamp small{display:block;font-size:10px;letter-spacing:.2em;font-family:var(--sans);margin-top:4px}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin:22px 0 34px;font-size:15px;line-height:1.55}
+.intro p{margin:0}
+.note{background:#fff8ee;border:1px dashed var(--sakura-d);border-radius:10px;padding:12px 14px;font-size:13px;color:#5b4c44}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.album{background:#fffdf8;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--c2);display:flex;flex-direction:column;min-width:0;opacity:0;transform:translateY(16px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.album:nth-child(2){animation-delay:.1s}.album:nth-child(3){animation-delay:.2s}
+@keyframes rise{to{opacity:1;transform:none}}
+.sleeve{position:relative;height:150px;background:var(--c);color:#fff;padding:18px 18px 14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.sleeve svg{position:absolute;right:-6px;top:-6px;width:150px;height:150px;opacity:.95}
+.sleeve h2{font-family:var(--serif);font-size:30px;margin:0;line-height:1;position:relative}
+.sleeve .s2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:6px;position:relative}
+.blurb{font-size:13px;color:var(--muted);padding:12px 18px 4px;line-height:1.45}
+.playall{margin:8px 18px 4px;align-self:flex-start;border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:6px 14px;font:600 12px var(--sans);cursor:pointer;letter-spacing:.06em}
+.playall:hover{background:var(--c);color:#fff;border-color:var(--c)}
+ol{list-style:none;margin:8px 0 12px;padding:0}
+.trk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+.trk:hover{background:color-mix(in srgb,var(--c) 7%,transparent)}
+.trk.on{background:color-mix(in srgb,var(--c) 13%,transparent)}
+.num{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:700 12px var(--sans)}
+.trk.on .num{background:var(--c);color:#fff}
+.tt{font-weight:700;font-size:15px}
+.tt .jpn{font-family:var(--serif);font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.td{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+.tag{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:var(--line);color:#6b5d52;margin-top:5px}
+.eq{display:none;gap:2px;align-items:flex-end;height:14px}
+.trk.on .eq{display:inline-flex}.trk.on .tag{display:none}
+.eq i{width:3px;background:var(--c);animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{from{height:3px}to{height:14px}}
+body.paused .eq i{animation-play-state:paused}
+/* now playing */
+#bar{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));z-index:5;background:#fffdf8;border:1.5px solid var(--ink);border-radius:18px;box-shadow:0 14px 40px rgba(60,40,30,.18);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,260px) auto;gap:16px;align-items:center;padding:10px 16px}
+.ctl{display:flex;gap:6px}
+.ctl button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-size:15px;display:grid;place-items:center}
+.ctl button.big{width:48px;height:48px;background:var(--acc,var(--sakura-d));border-color:var(--acc,var(--sakura-d));color:#fff;font-size:18px}
+.np{min-width:0}
+.np .g{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc,var(--sakura-d));font-weight:700}
+.np .t{font-family:var(--serif);font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .m{font-size:12px;color:var(--muted)}
+.viz{position:relative;height:46px;min-width:0;overflow:hidden}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.vol{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.vol input{width:90px;accent-color:var(--acc,var(--sakura-d))}
+footer{margin:34px 0 0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:980px){.shelf{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr)}#bar{grid-template-columns:auto minmax(0,1fr) auto}.viz{display:none}}
+@media (max-width:560px){.vol{display:none}.stamp{display:none}header{grid-template-columns:minmax(0,1fr)}}
+@media print{#bar,#petals,.playall{display:none}body{padding-bottom:0}.album{box-shadow:none;break-inside:avoid;opacity:1;transform:none;animation:none}.shelf{grid-template-columns:minmax(0,1fr)}.sleeve{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">SakuraBox · Original soundtracks</div>
+      <h1>Sakura<em>Box</em> Radio</h1>
+      <div class="jp">桜箱ラジオ · every song from Shōgi Dōjo, MPC Baseball and MPC Smash</div>
+    </div>
+    <div class="stamp">音楽<small>27 TRACKS</small></div>
+  </header>
+  <div class="intro">
+    <p>Like in the games, nothing here is a recording: every note is played live by your browser's sound chip, so the zen pieces never come out the same twice. Click any track to start. Short tunes (fanfares, stingers) play once and move on to the next; songs that loop in the game keep looping until you skip.</p>
+    <div class="note"><b>Real game music:</b> Shōgi Dōjo, MPC Baseball and the seven MPC Smash music-picker songs run the games' own music code. <b>Still my versions:</b> Club Iglo Disco and the Arcade boss song in Smash.</div>
+  </div>
+  <section class="shelf" id="shelf"></section>
+  <footer>Space = play / pause · ← → = previous / next track</footer>
+</div>
+<div id="bar">
+  <div class="ctl"><button id="prev" title="Previous">⏮</button><button id="pp" class="big" title="Play / pause">▶</button><button id="next" title="Next">⏭</button></div>
+  <div class="np"><div class="g" id="npg">Ready</div><div class="t" id="npt">Pick a track</div><div class="m" id="npm">0:00</div></div>
+  <div class="viz"><canvas id="cv"></canvas></div>
+  <div class="vol">🔊<input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+</div>
+<script src="https://artifactcdn.diabrowser.engineering/ajax/libs/tone/Tone.min.js"></script>
+<script src="audio.js"></script>
+<script src="shogi.js"></script>
+<script src="smash.js"></script>
+<script src="tracks.js"></script>
+<script src="baseball.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
